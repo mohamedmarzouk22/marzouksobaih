@@ -67,13 +67,13 @@
     if (isVideo) {
       c.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(it.id);
       c.target = '_blank'; c.rel = 'noopener';
-      var im = new Image(); im.alt = ''; im.loading = 'lazy';
+      var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.width = 480; im.height = 360;
       im.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(it.id) + '/hqdefault.jpg';
       im.onerror = function () { im.remove(); };
       th.appendChild(im); th.appendChild(el('span', 'play'));
     } else {
       th.classList.add('contain');
-      var g = new Image(); g.alt = it.title; g.loading = 'lazy'; g.src = it.src; th.appendChild(g);
+      var g = new Image(); g.alt = it.title; g.loading = 'lazy'; if (it.w && it.h) { g.width = it.w; g.height = it.h; } g.src = it.src; th.appendChild(g);
     }
     c.appendChild(th);
     var b = el('div', 'body');
